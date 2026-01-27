@@ -1,290 +1,147 @@
-Welcome to your new TanStack app! 
+<div align="center">
 
-# Getting Started
+# 🌐 domains.cloudx.sh
 
-To run this application:
+**AI-Powered Domain Name Search Tool**
+
+Find the perfect domain name for your next project with intelligent suggestions and real-time availability checking.
+
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge)](https://domains.cloudx.sh)
+[![Built with TanStack](https://img.shields.io/badge/built%20with-TanStack-ff4154?style=for-the-badge)](https://tanstack.com)
+[![Cloudflare Workers](https://img.shields.io/badge/deployed%20on-Cloudflare-f38020?style=for-the-badge)](https://workers.cloudflare.com)
+
+</div>
+
+---
+
+## ✨ Features
+
+- 🤖 **AI-Powered Parsing** — Describe your project idea and let AI generate domain name components (root words, affixes, and TLDs)
+- 🔍 **Real-Time Availability** — Instantly check if domains are available across hundreds of TLDs
+- 🏷️ **Cloudflare TLD Support** — Supports 300+ TLDs available through Cloudflare Registrar
+- 🧩 **Smart Combinations** — Automatically generates domain combinations using root words and affixes (as both prefixes and suffixes)
+- 💾 **Import/Export Sessions** — Save and restore your domain search sessions as Markdown files
+- 🔗 **Direct Registration** — One-click links to register available domains through Cloudflare Registrar
+- 🎨 **Beautiful Dark UI** — Clean, modern interface optimized for domain hunting
+
+---
+
+## 📸 Screenshot
+
+![domains.cloudx.sh Screenshot](https://github.com/user-attachments/assets/9322011b-130f-438d-9b08-3380be00f7c5)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Bun](https://bun.sh/) (recommended) or [Node.js](https://nodejs.org/) v22+
+- A Cloudflare account (for deployment)
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/bitbuilder-io/domains.git
+cd domains
+
+# Install dependencies
 bun install
-bun --bun run start
+
+# Start the development server
+bun run dev
 ```
 
-# Building For Production
+The app will be available at `http://localhost:3000`.
 
-To build this application for production:
+### Building for Production
 
 ```bash
-bun --bun run build
+# Build the application
+bun run build
+
+# Preview the production build locally
+bun run preview
 ```
 
-## Testing
+### Deployment
 
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
+Deploy to Cloudflare Workers:
 
 ```bash
-bun --bun run test
+bun run deploy
 ```
 
-## Styling
+---
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+## 🎯 How to Use
 
+1. **Describe Your Idea** — Enter a description of your project in the search bar (e.g., "short cloud hosting domain for systemd containers")
+2. **Parse with AI** — Click the "Parse" button to have AI generate domain components
+3. **Customize Components** — Edit the generated root words, affixes, and select your preferred TLDs
+4. **Check Availability** — Domain combinations are automatically checked for availability
+5. **Select & Export** — Select your favorite domains and export the session for later reference
+6. **Register** — Click on available domains to register them through Cloudflare Registrar
 
+---
 
+## 🛠️ Tech Stack
 
-## Routing
-This project uses [TanStack Router](https://tanstack.com/router). The initial setup is a file based router. Which means that the routes are managed as files in `src/routes`.
+| Technology | Purpose |
+|------------|---------|
+| [React 19](https://react.dev) | UI Framework |
+| [TanStack Start](https://tanstack.com/start) | Full-stack React Framework |
+| [TanStack Router](https://tanstack.com/router) | Type-safe Routing |
+| [Tailwind CSS 4](https://tailwindcss.com) | Styling |
+| [Vite](https://vitejs.dev) | Build Tool |
+| [Cloudflare Workers](https://workers.cloudflare.com) | Edge Deployment |
+| [Claude AI](https://anthropic.com) | AI-powered Suggestions |
 
-### Adding A Route
+---
 
-To add a new route to your application just add another a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you use the `<Outlet />` component.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-
-import { Link } from "@tanstack/react-router";
-
-export const Route = createRootRoute({
-  component: () => (
-    <>
-      <header>
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </header>
-      <Outlet />
-      <TanStackRouterDevtools />
-    </>
-  ),
-})
-```
-
-The `<TanStackRouterDevtools />` component is not required so you can remove it if you don't want it in your layout.
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-const peopleRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/people",
-  loader: async () => {
-    const response = await fetch("https://swapi.dev/api/people");
-    return response.json() as Promise<{
-      results: {
-        name: string;
-      }[];
-    }>;
-  },
-  component: () => {
-    const data = peopleRoute.useLoaderData();
-    return (
-      <ul>
-        {data.results.map((person) => (
-          <li key={person.name}>{person.name}</li>
-        ))}
-      </ul>
-    );
-  },
-});
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-### React-Query
-
-React-Query is an excellent addition or alternative to route loading and integrating it into you application is a breeze.
-
-First add your dependencies:
+## 🧪 Testing
 
 ```bash
-bun install @tanstack/react-query @tanstack/react-query-devtools
+# Run tests
+bun run test
 ```
 
-Next we'll need to create a query client and provider. We recommend putting those in `main.tsx`.
+---
 
-```tsx
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+## 📁 Project Structure
 
-// ...
-
-const queryClient = new QueryClient();
-
-// ...
-
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
-
-  root.render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
-  );
-}
+```
+domains/
+├── src/
+│   ├── routes/          # File-based routing
+│   │   ├── __root.tsx   # Root layout
+│   │   └── index.tsx    # Main domain search page
+│   ├── components/      # Reusable components
+│   └── styles.css       # Global styles
+├── public/              # Static assets
+├── wrangler.jsonc       # Cloudflare Workers config
+└── package.json
 ```
 
-You can also add TanStack Query Devtools to the root route (optional).
+---
 
-```tsx
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+## 🌟 Contributing
 
-const rootRoute = createRootRoute({
-  component: () => (
-    <>
-      <Outlet />
-      <ReactQueryDevtools buttonPosition="top-right" />
-      <TanStackRouterDevtools />
-    </>
-  ),
-});
-```
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-Now you can use `useQuery` to fetch your data.
+---
 
-```tsx
-import { useQuery } from "@tanstack/react-query";
+## 📄 License
 
-import "./App.css";
+This project is open source and available under the [MIT License](LICENSE).
 
-function App() {
-  const { data } = useQuery({
-    queryKey: ["people"],
-    queryFn: () =>
-      fetch("https://swapi.dev/api/people")
-        .then((res) => res.json())
-        .then((data) => data.results as { name: string }[]),
-    initialData: [],
-  });
+---
 
-  return (
-    <div>
-      <ul>
-        {data.map((person) => (
-          <li key={person.name}>{person.name}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+<div align="center">
 
-export default App;
-```
+**[🌐 Visit domains.cloudx.sh](https://domains.cloudx.sh)**
 
-You can find out everything you need to know on how to use React-Query in the [React-Query documentation](https://tanstack.com/query/latest/docs/framework/react/overview).
+Made with ❤️ by [bitbuilder.io](https://github.com/bitbuilder-io)
 
-## State Management
-
-Another common requirement for React applications is state management. There are many options for state management in React. TanStack Store provides a great starting point for your project.
-
-First you need to add TanStack Store as a dependency:
-
-```bash
-bun install @tanstack/store
-```
-
-Now let's create a simple counter in the `src/App.tsx` file as a demonstration.
-
-```tsx
-import { useStore } from "@tanstack/react-store";
-import { Store } from "@tanstack/store";
-import "./App.css";
-
-const countStore = new Store(0);
-
-function App() {
-  const count = useStore(countStore);
-  return (
-    <div>
-      <button onClick={() => countStore.setState((n) => n + 1)}>
-        Increment - {count}
-      </button>
-    </div>
-  );
-}
-
-export default App;
-```
-
-One of the many nice features of TanStack Store is the ability to derive state from other state. That derived state will update when the base state updates.
-
-Let's check this out by doubling the count using derived state.
-
-```tsx
-import { useStore } from "@tanstack/react-store";
-import { Store, Derived } from "@tanstack/store";
-import "./App.css";
-
-const countStore = new Store(0);
-
-const doubledStore = new Derived({
-  fn: () => countStore.state * 2,
-  deps: [countStore],
-});
-doubledStore.mount();
-
-function App() {
-  const count = useStore(countStore);
-  const doubledCount = useStore(doubledStore);
-
-  return (
-    <div>
-      <button onClick={() => countStore.setState((n) => n + 1)}>
-        Increment - {count}
-      </button>
-      <div>Doubled - {doubledCount}</div>
-    </div>
-  );
-}
-
-export default App;
-```
-
-We use the `Derived` class to create a new store that is derived from another store. The `Derived` class has a `mount` method that will start the derived store updating.
-
-Once we've created the derived store we can use it in the `App` component just like we would any other store using the `useStore` hook.
-
-You can find out everything you need to know on how to use TanStack Store in the [TanStack Store documentation](https://tanstack.com/store/latest).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
+</div>
